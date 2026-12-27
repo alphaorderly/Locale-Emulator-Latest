@@ -66,9 +66,9 @@ typedef struct THREAD_LOCAL_BUFFER : public TEB_ACTIVE_FRAME
 
     NoInline static THREAD_LOCAL_BUFFER* GetTlb(BOOL Allocate)
     {
-        PTHREAD_LOCAL_BUFFER Tlb;
+        THREAD_LOCAL_BUFFER* Tlb;
 
-        Tlb = (PTHREAD_LOCAL_BUFFER)FindThreadFrame(THREAD_LOCAL_BUFFER_CONTEXT);
+        Tlb = (THREAD_LOCAL_BUFFER*)FindThreadFrame(THREAD_LOCAL_BUFFER_CONTEXT);
 
         if (Tlb != nullptr || Allocate == FALSE)
             return Tlb;

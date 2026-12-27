@@ -37,6 +37,12 @@ A production source build uses `./Scripts/Build.ps1 -SourceBuiltCore -Production
 
 ## Installation and profiles
 
+1. Run `LocaleEmulator-<version>-win-x64*.exe`. Setup appears in Korean, Japanese or English to match Windows.
+2. Choose installation for the current user (no administrator approval needed) or for all users, then finish the wizard. A desktop icon is optional, and the profile editor can be opened from the last page.
+3. Right-click a 32-bit program and choose the Locale Emulator menu. On Windows 11, open **Show more options** first.
+
+Development packages are unsigned, so Windows SmartScreen can show a warning. Compare the file with its `.sha256` file before running it. Remove the application from Windows **Installed apps**.
+
 The single installation EXE includes the .NET desktop runtime. Current-user installation is the default; all-users installation is also offered and requires elevation. The x64 Explorer DLL is installed in a versioned `shell/<version>` directory, and the worker plus selected core are placed together in `x86`.
 
 Global profiles are saved to `%LocalAppData%\Locale Emulator\LEConfig.xml`. On first normal user launch, an available old installation config is imported without overwriting an existing destination or deleting the source. Existing profile GUIDs and XML fields are preserved. Per-program `<program>.le.config` files stay beside their programs. Uninstall preserves these settings.

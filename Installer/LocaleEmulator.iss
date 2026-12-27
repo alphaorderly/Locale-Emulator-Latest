@@ -47,12 +47,27 @@ SignTool=ProductionSign
 SignedUninstaller=yes
 #endif
 
+[Languages]
+; Setup selects the entry matching the Windows display language, or the first.
+Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "ko"; MessagesFile: "compiler:Languages\Korean.isl"
+Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+
 [Files]
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs uninsrestartdelete; Excludes: "LEConfig.xml,*.le.config"
 
 [Icons]
 Name: "{group}\Locale Emulator Profiles"; Filename: "{app}\LEGUI.exe"
-Name: "{group}\Uninstall Locale Emulator"; Filename: "{uninstallexe}"
+Name: "{group}\{cm:UninstallProgram,Locale Emulator}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\Locale Emulator"; Filename: "{app}\LEGUI.exe"; Tasks: desktopicon
+
+[Run]
+; Setup starts postinstall entries as the original user, not elevated, so the
+; first-run settings import keeps running in the correct profile.
+Filename: "{app}\LEGUI.exe"; Description: "{cm:LaunchProgram,Locale Emulator}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 const
