@@ -1,98 +1,53 @@
-﻿using System;
+using System;
 using System.Diagnostics;
+using System.Drawing;
 using System.Windows.Forms;
-using System.Xml;
-using Amemiya.Net;
 using LECommonLibrary;
 
-namespace LEUpdater
+namespace LEUpdater;
+
+internal sealed class ApplicationUpdater : ApplicationContext
 {
-    internal static class ApplicationUpdater
+    private readonly NotifyIcon icon = new() { Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath) ?? SystemIcons.Application };
+    private readonly System.Windows.Forms.Timer lifetime = new() { Interval = 30000 };
+    private readonly bool scheduled;
+    public ApplicationUpdater(bool scheduled)
     {
-        private static string url = string.Empty;
+        this.scheduled = scheduled;
+        Application.Idle += Start;
+        lifetime.Tick += (_, _) => ExitThread();
+        icon.BalloonTipClosed += (_, _) => ExitThread();
+        icon.DoubleClick += (_, _) => ExitThread();
+    }
 
-        internal static void CheckApplicationUpdate(string version, NotifyIcon notifyIcon)
+    private async void Start(object sender, EventArgs args)
+    {
+        Application.Idle -= Start;
+        try
         {
-            var url = @"http://xupefei.github.io/Locale-Emulator/VersionInfo.xml";
-
-            try
+            var update = await new UpdateService().CheckAsync(new Version(GlobalHelper.GetLEVersion()), scheduled);
+            if (update == null) { ExitThread(); return; }
+            icon.BalloonTipClicked += (_, _) =>
             {
-                var client = new WebClientEx(10 * 1000);
-                var stream = client.DownloadDataStream(url);
-
-                var xmlContent = new XmlDocument();
-                xmlContent.Load(stream);
-
-                ProcessUpdate(xmlContent, notifyIcon);
-            }
-            catch (Exception)
-            {
-                notifyIcon.Visible = false;
-                Environment.Exit(0);
-            }
+                try { Process.Start(new ProcessStartInfo(update.ReleasePage.AbsoluteUri) { UseShellExecute = true }); }
+                catch (Exception error) { MessageBox.Show(error.Message, "Locale Emulator"); }
+                ExitThread();
+            };
+            icon.Visible = true;
+            icon.Text = "Locale Emulator update available";
+            icon.ShowBalloonTip(10000, $"Locale Emulator {update.Version} available", "Click to open the release download page.", ToolTipIcon.Info);
+            lifetime.Start();
         }
-
-        private static void ProcessUpdate(XmlDocument xmlContent, NotifyIcon notifyIcon)
+        catch (Exception error)
         {
-            var newVer = xmlContent.SelectSingleNode(@"/VersionInfo/Version/text()").Value;
-            var crtVer = GlobalHelper.GetLEVersion();
-            
-            GlobalHelper.SetLastUpdate(int.Parse(DateTime.Now.ToString("yyyyMMdd")));
-            
-            if (CompareVersion(crtVer, newVer))
-            {
-                try
-                {
-                    var version = xmlContent.SelectSingleNode(@"/VersionInfo/Version/text()").Value;
-                    var date = xmlContent.SelectSingleNode(@"/VersionInfo/Date/text()").Value;
-                    url = xmlContent.SelectSingleNode(@"/VersionInfo/Url/text()").Value;
-                    var note = xmlContent.SelectSingleNode(@"/VersionInfo/Note/text()").Value;
-
-                    notifyIcon.BalloonTipClicked += (sender, e) =>
-                                                    {
-                                                        Process.Start(url);
-
-                                                        notifyIcon.Visible = false;
-                                                        Environment.Exit(0);
-                                                    };
-                    notifyIcon.BalloonTipClosed += (sender, e) =>
-                                                   {
-                                                       notifyIcon.Visible = false;
-                                                       Environment.Exit(0);
-                                                   };
-
-                    notifyIcon.ShowBalloonTip(0,
-                                              $"New Version {version} Available (Current: {GlobalHelper.GetLEVersion()})",
-                                              $"{note}\r\n" + "\r\n" + "Click here to open download page.",
-                                              ToolTipIcon.Info);
-
-                    notifyIcon.Text = $"New Version {version} Available.";
-                }
-                catch (Exception)
-                {
-                    notifyIcon.Visible = false;
-                    Environment.Exit(0);
-                }
-            }
-            else
-            {
-                notifyIcon.Visible = false;
-                Environment.Exit(0);
-            }
+            if (!scheduled) MessageBox.Show(error.Message, "Locale Emulator Update", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            else Trace.WriteLine(error.Message);
+            ExitThread();
         }
-
-        /// <summary>
-        ///     If newVer is bigger than oldVer, return true.
-        /// </summary>
-        /// <param name="oldVer"></param>
-        /// <param name="newVer"></param>
-        /// <returns></returns>
-        private static bool CompareVersion(string oldVer, string newVer)
-        {
-            var versionOld = new Version(oldVer);
-            var versionNew = new Version(newVer);
-
-            return versionOld < versionNew;
-        }
+    }
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) { Application.Idle -= Start; lifetime.Dispose(); icon.Visible = false; icon.Dispose(); }
+        base.Dispose(disposing);
     }
 }

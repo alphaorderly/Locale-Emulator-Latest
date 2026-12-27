@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "sourcePort": {
+    "version": "3.1.0",
+    "status": "host-validated-production-unverified",
+    "sourceCommit": "ae7160dc5deb97947396abcd784f9b98b6ee38b3",
+    "directory": "port",
+    "buildScript": "Scripts/Build-Core.ps1",
+    "binaryDirectory": "Core/build/Release",
+    "buildEvidence": "Core/build/build-evidence.json",
+    "sourceBuiltCoreSwitch": "-SourceBuiltCore",
+    "candidateFallbackAllowed": false,
+    "originalBinaryCorrespondenceVerified": false,
+    "productionValidated": false,
+    "hostValidationEvidence": "docs/development-validation.json",
+    "securityPolicy": {
+      "aslr": true,
+      "dep": true,
+      "stackProtector": true,
+      "writableExecutablePeSections": false,
+      "controlFlowGuard": false,
+      "cfgNote": "CFG remains disabled after an actual fail-fast compatibility test. This is recorded rather than claimed as completed hardening."
+    },
+    "notes": [
+      "Standard MSVC and Windows SDK projects compile the fixed upstream source with explicit port changes and the optional region module. Build inputs, toolchain, outputs and compatibility verification are recorded separately.",
+      "A successful source build does not establish equivalence to unavailable exact original 2.5.0.0 binaries, safe behavior on every supported Windows version, or completed security hardening.",
+      "Build packaging inspects PE32 x86 architecture and exports, hashes the selected DLLs, and compiles their exact hashes into the worker. No candidate fallback is performed."
+    ]
+  },
+  "requiredBaseline": {
+    "releaseTag": "v2.5.0.0",
+    "releaseUrl": "https://github.com/xupefei/Locale-Emulator/releases/tag/v2.5.0.0",
+    "sourceCommit": "ae7160dc5deb97947396abcd784f9b98b6ee38b3",
+    "sourceUrl": "https://github.com/xupefei/Locale-Emulator-Core/tree/ae7160dc5deb97947396abcd784f9b98b6ee38b3",
+    "sourceArchiveUrl": "https://github.com/xupefei/Locale-Emulator-Core/archive/ae7160dc5deb97947396abcd784f9b98b6ee38b3.zip",
+    "sourceArchiveSha256": "80040eab31970ec1381bfa57a2c00b507501487efac0220dbd3cd8fb37007941",
+    "status": "unavailable",
+    "reason": "The official release API returned no binary assets on 2026-10-14. No matching original 2.5.0.0 binary was substituted or claimed verified."
+  },
+  "developmentCandidate": {
+    "releaseTag": "v2.5.0.1",
+    "releaseUrl": "https://github.com/xupefei/Locale-Emulator/releases/tag/v2.5.0.1",
+    "assetUrl": "https://github.com/xupefei/Locale-Emulator/releases/download/v2.5.0.1/Locale.Emulator.2.5.0.1.zip",
+    "archiveSha256": "808ff584426d52cc775ad6406da00622f454be95bd4c8fbca42eef4b7235ad5c",
+    "directory": "candidate-2.5.0.1",
+    "status": "static-inspection-only",
+    "observedAtUtc": "2026-10-14",
+    "notes": [
+      "Upstream release notes describe a LEGUI launch fix. Binary correspondence to the pinned source is not proven.",
+      "Both DLLs are unsigned PE32 x86 and contain writable executable .Asuna sections, matching upstream linker directives.",
+      "Imports are Windows loader, NLS, GDI, USER32 and debugging APIs; no network-library imports were observed.",
+      "These observations do not establish absence of malicious code. This candidate is permitted only by an explicit development build switch."
+    ],
+    "files": [
+      {
+        "name": "LoaderDll.dll",
+        "sha256": "82fae0f44f4ca0c9c37907df74cef2415eeb5fae1cf8d4f36f34ffcaf7e3cc0c",
+        "size": 6144,
+        "machine": "0x014c",
+        "architecture": "x86",
+        "authenticodeStatus": "NotSigned",
+        "exports": ["LeCreateProcess"]
+      },
+      {
+        "name": "LocaleEmulator.dll",
+        "sha256": "c79c175fdad174aa46a72197d148316299a56f950aaab1b84930d09ee1084a88",
+        "size": 63488,
+        "machine": "0x014c",
+        "architecture": "x86",
+        "authenticodeStatus": "NotSigned",
+        "exports": ["GetFileAttributesA"]
+      }
+    ]
+  }
+}

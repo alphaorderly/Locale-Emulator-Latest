@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-10-14",
+  "scope": "read-only host environment inspection; no application installation or Explorer registration",
+  "host": {
+    "os": "Windows 11 x64 build 26300",
+    "hypervisorPresent": true,
+    "processIntegrity": "Medium",
+    "administratorsGroupEnabled": false
+  },
+  "virtualMachines": {
+    "hyperVModuleAvailable": true,
+    "vmmsService": "Running",
+    "vmcomputeService": "Running",
+    "hvHostService": "Running",
+    "getVmHost": "Access denied by Hyper-V authorization policy",
+    "getVm": "Access denied by Hyper-V authorization policy",
+    "getVmSwitch": "Access denied by Hyper-V authorization policy",
+    "dismOptionalFeatureQuery": "OS elevation required",
+    "windowsSandboxExeExists": false,
+    "cleanWindows10VmAvailableToCurrentProcess": false,
+    "cleanWindows11VmAvailableToCurrentProcess": false,
+    "limitation": "Sandbox escalation does not grant a high-integrity Windows token. VM availability beyond the current authorization boundary was not assumed."
+  },
+  "authenticode": {
+    "currentUserMyCodeSigningCertificates": 0,
+    "localMachineMyCodeSigningCertificates": 0,
+    "privateKeysExported": false,
+    "signingPossibleWithCurrentStores": false
+  },
+  "cleanVmAndProductionSigningPassed": false
+}

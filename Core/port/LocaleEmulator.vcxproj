@@ -1,0 +1,19 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration></ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{15B92917-9B22-434D-837B-77D63E1855BC}</ProjectGuid><WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>DynamicLibrary</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="Core.Common.props" />
+  <ItemDefinitionGroup Condition="'$(CoreTestFaultCode)' != '' and '$(CoreTestFaultCode)' != '0'"><ClCompile><PreprocessorDefinitions>LE_CORE_TEST_FAULT=$(CoreTestFaultCode);%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile></ItemDefinitionGroup>
+  <ItemDefinitionGroup><Link><DelayLoadDLLs>USER32.dll;DBGHELP.dll;GDI32.dll;%(DelayLoadDLLs)</DelayLoadDLLs><IgnoreSpecificDefaultLibraries>kernel32.lib;delayimp.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries><AdditionalDependencies>$(ProjectDir)..\build\imports\ntdll-private.lib;libvcruntime.lib;ntdll.lib;user32.lib;gdi32.lib;advapi32.lib;shlwapi.lib;dbghelp.lib</AdditionalDependencies></Link></ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="NativeLoader.cpp" />
+    <ClCompile Include="NativeSecurity.cpp"><BufferSecurityCheck>false</BufferSecurityCheck></ClCompile>
+    <ClCompile Include="..\..\LERegion\RegionPatch.cpp"><CallingConvention>Cdecl</CallingConvention><PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="source\LocaleEmulator\HandleTable.cpp" /><ClCompile Include="source\LocaleEmulator\HookPort.cpp" />
+    <ClCompile Include="source\LocaleEmulator\Hooks\Gdi32Hook.cpp" /><ClCompile Include="source\LocaleEmulator\Hooks\Kernel32Hook.cpp" /><ClCompile Include="source\LocaleEmulator\Hooks\NtdllHook.cpp" /><ClCompile Include="source\LocaleEmulator\Hooks\User32Hook.cpp" />
+    <ClCompile Include="source\LocaleEmulator\LocaleEmulator.cpp" /><ClCompile Include="source\LocaleEmulator\ml.cpp" /><ClCompile Include="source\LocaleEmulator\Utility\Utility.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

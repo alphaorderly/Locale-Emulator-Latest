@@ -1,0 +1,11 @@
+{
+  "version": "3.1.0",
+  "complete": false,
+  "evidence": [],
+  "remaining": [
+    "Verify exact original v2.5.0.0 core binaries and their correspondence to pinned source.",
+    "Run the release-validation.md matrix on clean Windows 10 22H2 x64 and Windows 11 x64 VMs.",
+    "Complete the approved mock-application matrix with the source-built core and optional region patch on clean supported Windows 10/11 VMs; host-only results do not establish clean-OS compatibility. The user selected mock programs, so an external game is not a required gate.",
+    "Verify Authenticode-signed owned modules and installer using the production signing identity."
+  ]
+}

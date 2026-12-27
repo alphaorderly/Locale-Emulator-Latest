@@ -19,6 +19,8 @@
     <system:String x:Key="RedirectRegistry">레지스트리 위조</system:String>
     <system:String x:Key="IsAdvancedRedirection">시스템 UI 언어 위조</system:String>
     <system:String x:Key="WithCREATESUSPENDED">CREATE__SUSPENDED로 프로세스를 실행</system:String>
+    <system:String x:Key="RegionPatch">리전 패치 적용</system:String>
+    <system:String x:Key="RegionPatchDescription">32비트 프로그램의 지원되는 지역 제한 패턴을 수정합니다. 선택한 언어와 시간대는 유지합니다.</system:String>
     <system:String x:Key="Miscellaneous">기타</system:String>
     <system:String x:Key="ShowInMainMenu">메인 메뉴에 이 프로필을 보이기</system:String>
 </ResourceDictionary>

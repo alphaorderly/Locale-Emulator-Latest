@@ -1,0 +1,4 @@
+LIBRARY LEContextMenuHandler
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

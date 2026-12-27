@@ -19,6 +19,8 @@
     <system:String x:Key="RedirectRegistry">Fake language-related keys in Registry</system:String>
     <system:String x:Key="IsAdvancedRedirection">Fake system UI language</system:String>
     <system:String x:Key="WithCREATESUSPENDED">Create process with CREATE__SUSPENDED</system:String>
+    <system:String x:Key="RegionPatch">Apply region patch</system:String>
+    <system:String x:Key="RegionPatchDescription">Patch supported region-check patterns in 32-bit programs. The selected language and timezone are preserved.</system:String>
     <system:String x:Key="Miscellaneous">Miscellaneous</system:String>
     <system:String x:Key="ShowInMainMenu">Show this profile in main menu</system:String>
 </ResourceDictionary>

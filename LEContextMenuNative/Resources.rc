@@ -1,0 +1,35 @@
+#include <windows.h>
+
+101 BITMAP "../LEContextMenuHandler/Resources/purple.bmp"
+102 BITMAP "../LEContextMenuHandler/Resources/Gray.bmp"
+103 BITMAP "../LEContextMenuHandler/Resources/Blue.bmp"
+104 BITMAP "../LEContextMenuHandler/Resources/yellow.bmp"
+201 BITMAP "../LEContextMenuHandler/Resources/purple@200.bmp"
+202 BITMAP "../LEContextMenuHandler/Resources/gray@200.bmp"
+203 BITMAP "../LEContextMenuHandler/Resources/blue@200.bmp"
+204 BITMAP "../LEContextMenuHandler/Resources/yellow@200.bmp"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 3,0,0,0
+ PRODUCTVERSION 3,0,0,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Locale Emulator native context menu\0"
+            VALUE "FileVersion", "3.0.0.0\0"
+            VALUE "InternalName", "LEContextMenuHandler\0"
+            VALUE "OriginalFilename", "LEContextMenuHandler.dll\0"
+            VALUE "ProductName", "Locale Emulator\0"
+            VALUE "ProductVersion", "3.0.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

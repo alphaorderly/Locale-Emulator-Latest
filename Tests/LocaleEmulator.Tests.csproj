@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><UseWindowsForms>true</UseWindowsForms><UseWPF>true</UseWPF></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LECommonLibrary\LECommonLibrary.csproj" />
+    <ProjectReference Include="..\LEGUI\LEGUI.csproj" />
+    <ProjectReference Include="..\LEProc\LEProc.csproj" />
+    <None Include="..\LEGUI\Lang\*.xaml" Link="Lang\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

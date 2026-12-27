@@ -1,78 +1,35 @@
-﻿using System;
-using Microsoft.Win32;
+using System;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
 
-namespace LECommonLibrary
+namespace LECommonLibrary;
+
+public static unsafe partial class AssociationReader
 {
-    public class AssociationReader
+    [LibraryImport("shlwapi.dll", EntryPoint = "AssocQueryStringW", StringMarshalling = StringMarshalling.Utf16)]
+    private static partial int AssocQueryString(uint flags, uint kind, string association, string extra, char* output, ref uint length);
+
+    private static string Query(string extension, uint kind)
     {
-        public static bool HaveAssociatedProgram(string ext)
-        {
-            if (GetAssociatedProgram(ext) == null)
-                return false;
-
-            return true;
-        }
-
-        public static string[] GetAssociatedProgram(string ext)
-        {
-            var prog = GetAssociatedProgramFromRegistry(ext);
-
-            if (prog == null)
-                return null;
-
-            var jb = SplitExecutableAndArgument(prog);
-
-            return jb;
-        }
-
-        public static string GetAssociatedIcon(string ext)
-        {
-            var prog = GetAssociatedIconFromRegistry(ext);
-
-            if (prog == null)
-                return null;
-
-            return prog;
-        }
-
-        private static string GetAssociatedIconFromRegistry(string ext)
-        {
-            var d = (string)Registry.GetValue($"HKEY_CLASSES_ROOT\\{ext}", null, null);
-
-            if (string.IsNullOrEmpty(d))
-                return null;
-
-            var prog =
-                (string)Registry.GetValue($"HKEY_CLASSES_ROOT\\{d}\\DefaultIcon", null, null);
-
-            return prog;
-        }
-
-        private static string[] SplitExecutableAndArgument(string line)
-        {
-            var ret = line.StartsWith("\"")
-                          ? line.Split(new[] {"\" "}, 2, StringSplitOptions.None)
-                          : line.Split(new[] {' '}, 2, StringSplitOptions.None);
-
-            if (ret.Length == 2)
-            {
-                ret[0] = ret[0].StartsWith("\"") ? ret[0].Substring(1) : ret[0];
-                return ret;
-            }
-            return null;
-        }
-
-        private static string GetAssociatedProgramFromRegistry(string ext)
-        {
-            var d = (string)Registry.GetValue($"HKEY_CLASSES_ROOT\\{ext}", null, null);
-
-            if (string.IsNullOrEmpty(d))
-                return null;
-
-            var prog =
-                (string)Registry.GetValue($"HKEY_CLASSES_ROOT\\{d}\\Shell\\Open\\Command", null, null);
-
-            return prog;
-        }
+        uint count = 0;
+        var result = AssocQueryString(0, kind, extension, null, null, ref count);
+        if (count == 0 || count > 32768) return null;
+        var buffer = new char[count];
+        fixed (char* value = buffer) result = AssocQueryString(0, kind, extension, null, value, ref count);
+        if (result < 0) return null;
+        return new string(buffer, 0, Math.Max(0, (int)count - 1));
     }
+
+    public static bool HaveAssociatedProgram(string extension) => GetAssociatedProgram(extension) != null;
+    public static string[] GetAssociatedProgram(string extension)
+    {
+        var executable = Query(extension, 2); // ASSOCSTR_EXECUTABLE
+        var command = Query(extension, 1);    // ASSOCSTR_COMMAND
+        if (string.IsNullOrEmpty(executable) || string.IsNullOrEmpty(command)) return null;
+        // Retain the registered raw command template; executable is queried independently.
+        var start = command.StartsWith('"') ? command.IndexOf('"', 1) + 1 : command.IndexOf(' ');
+        if (start <= 0) start = command.Length;
+        return [Environment.ExpandEnvironmentVariables(executable), command[start..].TrimStart()];
+    }
+    public static string GetAssociatedIcon(string extension) => Query(extension, 15); // ASSOCSTR_DEFAULTICON
 }

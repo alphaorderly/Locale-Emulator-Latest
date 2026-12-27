@@ -27,3 +27,8 @@ _ReSharper*/
 *.vssscc
 $tf*/
 .vs/
+
+.tools/
+artifacts/
+/Core/upstream/
+/Core/build/

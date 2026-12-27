@@ -10,6 +10,7 @@
         public bool RedirectRegistry;
         public bool RunAsAdmin;
         public bool RunWithSuspend;
+        public bool RegionPatch;
         public bool ShowInMainMenu;
         public string Timezone;
 
@@ -44,7 +45,8 @@
                          bool runAsAdmin,
                          bool redirectRegistry,
                          bool isAdvancedRedirection,
-                         bool runWithSuspend)
+                         bool runWithSuspend,
+                         bool regionPatch = false)
         {
             Name = name;
             Guid = guid;
@@ -56,6 +58,7 @@
             RedirectRegistry = redirectRegistry;
             IsAdvancedRedirection = isAdvancedRedirection;
             RunWithSuspend = runWithSuspend;
+            RegionPatch = regionPatch;
         }
     }
 }

@@ -1,0 +1,18 @@
+LIBRARY ntdll.dll
+EXPORTS
+    LdrInitializeThunk
+    LdrRegisterDllNotification
+    LdrUnregisterDllNotification
+    swprintf
+    _snprintf
+    _snwprintf
+    _vsnwprintf
+    _vsnprintf
+    _vscwprintf
+    vsprintf
+    _stricmp
+    _wcsicmp
+    wcsstr
+    _ftol
+    _ftol2
+    _ftol2_sse

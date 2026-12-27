@@ -1,0 +1,3 @@
+EXPORTS
+    LeCreateProcess
+    LeGetCoreCapabilities = _LeGetCoreCapabilities@0

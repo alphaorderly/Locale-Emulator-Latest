@@ -1,0 +1,11 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration></ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{682CF027-2603-47F6-909E-10900301A1E1}</ProjectGuid><WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>DynamicLibrary</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="Core.Common.props" />
+  <ItemDefinitionGroup><ClCompile><PreprocessorDefinitions>LE_LOADER_DLL=1;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><NoEntryPoint>false</NoEntryPoint><AdditionalOptions>/alternatename:__imp__CreateProcessInternalW@48=__imp__CreateProcessInternalW %(AdditionalOptions)</AdditionalOptions><ModuleDefinitionFile>source\LoaderDll\LoaderDll.def</ModuleDefinitionFile></Link></ItemDefinitionGroup>
+  <ItemGroup><ClCompile Include="source\LoaderDll\LoaderDll.cpp" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

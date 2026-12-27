@@ -1,0 +1,303 @@
+Microsoft (R) COFF/PE Dumper Version 14.51.36260.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file G:\project\Locale-Emulator-Latest\Core\candidate-2.5.0.1\LocaleEmulator.dll
+
+PE signature found
+
+File Type: DLL
+
+FILE HEADER VALUES
+             14C machine (x86)
+               3 number of sections
+        6123EE66 time date stamp Tue Aug 24 03:52:22 2021
+               0 file pointer to symbol table
+               0 number of symbols
+              E0 size of optional header
+            2102 characteristics
+                   Executable
+                   32 bit word machine
+                   DLL
+
+OPTIONAL HEADER VALUES
+             10B magic # (PE32)
+           14.00 linker version
+            E200 size of code
+            1400 size of initialized data
+               0 size of uninitialized data
+            A560 entry point (1000A560)
+            1000 base of code
+           10000 base of data
+        10000000 image base (10000000 to 10011FFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+           12000 size of image
+             200 size of headers
+               0 checksum
+               2 subsystem (Windows GUI)
+             100 DLL characteristics
+                   NX compatible
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+            F0B0 [      58] RVA [size] of Export Directory
+           1015C [      28] RVA [size] of Import Directory
+               0 [       0] RVA [size] of Resource Directory
+               0 [       0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+           11000 [     6FC] RVA [size] of Base Relocation Directory
+            22B0 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+               0 [       0] RVA [size] of Thread Storage Directory
+               0 [       0] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+           10000 [     15C] RVA [size] of Import Address Table Directory
+            ECD4 [      A0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+  .Asuna name
+    E108 virtual size
+    1000 virtual address (10001000 to 1000F107)
+    E200 size of raw data
+     200 file pointer to raw data (00000200 to 0000E3FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+E0000020 flags
+         Code
+         Execute Read Write
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    6123EE66 cv            6E 00002304     1504    Format: RSDS, {014540BC-29A6-41BF-A2A1-5E3EE13D084E}, 1, C:\Users\Paddy\Desktop\Locale-Emulator-Core\LocaleEmulator\Release\LocaleEmulator.pdb
+    6123EE66 feat          14 00002374     1574    Counts: Pre-VC++ 11.00=4, C/C++=11, /GS=0, /sdl=0, guardN=0
+    6123EE66 coffgrp      170 00002388     1588    4C544347 (LTCG)
+
+  Section contains the following exports for LocaleEmulator.dll
+
+    00000000 characteristics
+    6123EE65 time date stamp Tue Aug 24 03:52:21 2021
+        0.00 version
+           1 ordinal base
+           1 number of functions
+           1 number of names
+
+    ordinal hint RVA      name
+
+          1    0 000092B0 GetFileAttributesA
+
+  Section contains the following delay load imports:
+
+    KERNEL32.dll
+              00000001 Characteristics
+              1000F058 Address of HMODULE
+              10001C24 Import Address Table
+              1000EDA8 Import Name Table
+              1000EFD4 Bound Import Name Table
+              00000000 Unload Import Name Table
+                     0 time date stamp
+
+          1000E98E               0 GlobalUnlock
+          1000E984               0 GlobalLock
+          1000E97A               0 GlobalFree
+          1000E970               0 GlobalAlloc
+          1000E966               0 GlobalFlags
+
+    USER32.dll
+              00000001 Characteristics
+              1000F05C Address of HMODULE
+              10001C3C Import Address Table
+              1000EDC0 Import Name Table
+              1000EFEC Bound Import Name Table
+              00000000 Unload Import Name Table
+                     0 time date stamp
+
+          1000EA0D               0 GetPropW
+          1000EA03               0 CallNextHookEx
+          1000E9F9               0 CallWindowProcA
+          1000E9EF               0 SetWindowsHookExA
+          1000E9E5               0 UnhookWindowsHookEx
+          1000E9DB               0 SetPropW
+          1000E9D1               0 GetWindowDC
+          1000E9C7               0 SetClipboardData
+          1000E9B3               0 GetDC
+          1000E998               0 ReleaseDC
+          1000E9BD               0 SetWindowLongW
+
+    GDI32.dll
+              00000001 Characteristics
+              1000F060 Address of HMODULE
+              10001BF0 Import Address Table
+              1000ED74 Import Name Table
+              1000F01C Bound Import Name Table
+              00000000 Unload Import Name Table
+                     0 time date stamp
+
+          1000EA96               0 DeleteObject
+          1000EA28               0 GetCurrentObject
+          1000EA3C               0 GetTextMetricsA
+          1000EA46               0 GetObjectW
+          1000EA50               0 GetFontData
+          1000EA5A               0 DeleteDC
+          1000EA64               0 GetTextMetricsW
+          1000EA6E               0 GetStockObject
+          1000EA78               0 GetTextCharset
+          1000EA82               0 EnumFontFamiliesExW
+          1000EA8C               0 SelectObject
+          1000EA32               0 CreateFontIndirectW
+
+    dbghelp.dll
+              00000001 Characteristics
+              1000F064 Address of HMODULE
+              10001C6C Import Address Table
+              1000EDF0 Import Name Table
+              1000F050 Bound Import Name Table
+              00000000 Unload Import Name Table
+                     0 time date stamp
+
+          1000EAA0               0 MiniDumpWriteDump
+
+SECTION HEADER #2
+  .idata name
+     A62 virtual size
+   10000 virtual address (10010000 to 10010A61)
+     C00 size of raw data
+    E400 file pointer to raw data (0000E400 to 0000EFFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Section contains the following imports:
+
+    ntdll.dll
+              10010000 Import Address Table
+              10010184 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   27 _vsnwprintf
+                    A LdrUnregisterDllNotification
+                   26 _vscwprintf
+                   14 NtInitializeNlsFiles
+                    8 LdrRegisterDllNotification
+                  3A3 RtlInitializeCriticalSectionAndSpinCount
+                  4C7 RtlUnicodeToMultiByteN
+                  421 RtlPopFrame
+                  30A RtlEnterCriticalSection
+                  407 RtlMultiByteToUnicodeN
+                  3EB RtlLeaveCriticalSection
+                  426 RtlPushFrame
+                  384 RtlGetVersion
+                  198 NtQueryKey
+                   F6 NtCreateSection
+                  318 RtlEqualUnicodeString
+                  15A NtOpenKey
+                  4E9 RtlValidateUnicodeString
+                  34C RtlFreeUnicodeString
+                   7A LdrLoadDll
+                  395 RtlInitCodePageTable
+                   D4 NtClose
+                  153 NtOpenDirectoryObject
+                  112 NtDuplicateObject
+                  184 NtQueryDirectoryObject
+                  3E0 RtlKnownExceptionFilter
+                  225 NtUnmapViewOfSection
+                   DE NtContinue
+                  2C8 RtlCustomCPToUnicodeN
+                  166 NtOpenSection
+                  2C0 RtlCreateUnicodeString
+                  14C NtMapViewOfSection
+                   AA NtAddAtom
+                  106 NtDeleteAtom
+                  408 RtlMultiByteToUnicodeSize
+                  369 RtlGetLastWin32Error
+                  4C8 RtlUnicodeToMultiByteSize
+                  484 RtlSetLastWin32Error
+                  28A RtlCompareMemory
+                  2D9 RtlDeleteCriticalSection
+                  2EA RtlDestroyHeap
+                  263 RtlAllocateHeap
+                  1AF NtQueryVirtualMemory
+                  1A9 NtQuerySystemInformation
+                   65 LdrDisableThreadCalloutsForDll
+                  462 RtlResetRtlTranslations
+                  398 RtlInitNlsTables
+                  405 RtlMoveMemory
+                  347 RtlFreeHeap
+                  2B2 RtlCreateHeap
+                  2FF RtlDuplicateUnicodeString
+                  268 RtlAnsiStringToUnicodeString
+                  126 NtFreeVirtualMemory
+                   73 LdrGetProcedureAddress
+                  120 NtFlushInstructionCache
+                  169 NtOpenSymbolicLinkObject
+                    7 LdrInitializeThunk
+                  18E NtQueryInformationProcess
+                  1A6 NtQuerySymbolicLinkObject
+                  4D5 RtlUpcaseUnicodeString
+                  162 NtOpenProcess
+                  39B RtlInitUnicodeString
+                  2F6 RtlDosPathNameToNtPathName_U
+                  362 RtlGetFrame
+                  1B5 NtReadFile
+                   7B LdrLockLoaderLock
+                   B5 NtAllocateVirtualMemory
+                  446 RtlReAllocateHeap
+                  17D NtQueryAttributesFile
+                  1B4 NtRaiseHardError
+                  38C RtlImageNtHeader
+                  1B9 NtReadVirtualMemory
+                  392 RtlInitAnsiString
+                  341 RtlFormatCurrentUserKeyPath
+                  18B NtQueryInformationFile
+                  17B NtProtectVirtualMemory
+                  233 NtWriteVirtualMemory
+                   68 LdrFindEntryForAddress
+                   93 LdrUnlockLoaderLock
+                  41D RtlOpenCurrentUser
+                  321 RtlExpandEnvironmentStrings_U
+                  1AE NtQueryValueKey
+                  345 RtlFreeAnsiString
+                   30 swprintf
+                   29 _wcsicmp
+                  4D3 RtlUnwind
+
+SECTION HEADER #3
+  .reloc name
+     6FC virtual size
+   11000 virtual address (10011000 to 100116FB)
+     800 size of raw data
+    F000 file pointer to raw data (0000F000 to 0000F7FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        F000 .Asuna
+        1000 .idata
+        1000 .reloc

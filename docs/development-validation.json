@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 2,
+  "version": "3.1.0",
+  "validationDate": "2026-10-15",
+  "timeZone": "Asia/Seoul",
+  "completedAtUtc": "2026-10-14T16:27:21.1633454+00:00",
+  "host": "Windows 11 x64 build 26300",
+  "sdkVersion": "10.0.402",
+  "runtimeVersion": "10.0.13",
+  "nativeToolset": "v145",
+  "windowsSdkVersion": "10.0.26100.0",
+  "exactBaselineVerified": false,
+  "coreKind": "source-built",
+  "sourceCommit": "ae7160dc5deb97947396abcd784f9b98b6ee38b3",
+  "sourceTreeHash": "88f5893e0ac1d1e111d96e7c280d80b0d88b24b4f6d053038b0007481920c8e3",
+  "log": "artifacts/final-build-3.1.0.log",
+  "validationDirectory": "artifacts/validation-3.1.0-720ae50f01774b3683b69ca20fb07cdb",
+  "managedRegression": {
+    "status": "passed-on-host",
+    "passedScenarios": 30,
+    "evidence": "managed-verification.json and managed-tests",
+    "includes": [
+      "Windows file associations honor the declared default verb, including when open is absent",
+      "CLI parsing and actual target exit codes 0 and 77",
+      "Windows quoting and profile parameter precedence",
+      "XML GUID/all flags/RegionPatch legacy default off and roundtrip",
+      "atomic save, locks, damaged XML, DTD and migrations",
+      "worker frame size/version/peer PID validation",
+      "UTC weekly update interval, HTTPS fixed release URLs and bounded cancellation",
+      "Windows NLS locale values",
+      "WPF English/Korean editors at 100/150/200 percent DPI",
+      "actual source-core worker launch and native profile save",
+      "UTF-8 Korean/Japanese redirected stdin/stdout/stderr and NUL suppression"
+    ],
+    "preservedRuntime": {
+      "directory": "managed-runtime",
+      "hashedFiles": 43,
+      "proof": "managed-verification.json",
+      "wpfSnapshots": 12
+    }
+  },
+  "nativeShell": {
+    "status": "passed-on-host",
+    "suiteCount": 7,
+    "gdiNetLeak": 0,
+    "cyclesPerPath": 256,
+    "paths": [
+      "normal",
+      "Unicode path longer than MAX_PATH"
+    ],
+    "dpiChecked": [
+      96,
+      144,
+      192
+    ],
+    "explorerRegistrationPerformed": false,
+    "eligibility": [
+      "Default association verb matches the launcher",
+      "x86 and 32-bit-required/preferred managed PE accepted; AnyCPU and x64 rejected",
+      "UNC, mapped network, device and relative paths rejected before file reads; local extended-length paths retained"
+    ],
+    "binarySha256": "12178d128061028cfa93f353ac38dd51a594fa8606f6c06a9ae83e624a5efd3c"
+  },
+  "nativeWorker": {
+    "status": "passed-on-host",
+    "workerSha256": "f1bbf3b2eae106e9089851de9090425b9f6503bb822b65011944652a97f2bc13",
+    "abiProtocolSelfTestExitCode": 0,
+    "languages": [
+      "ja-JP",
+      "ko-KR",
+      "zh-CN",
+      "zh-TW"
+    ],
+    "uiFlagsPerLanguage": [
+      0,
+      7
+    ],
+    "nativeUiAndLocaleMatrixCases": 8,
+    "directAndRedirectedSuspension": "application TLS and entry reports absent until explicit ResumeThread",
+    "child": "locale and TLS inheritance, distinct child stdout/stderr markers and redirected stdin EOF",
+    "disconnect": "target finishes after control-pipe disconnect",
+    "invalidRedirectedHandle": "ERROR_INVALID_HANDLE before target creation",
+    "hashMismatch": "DLL-only tamper and DLL plus rewritten manifest both rejected with ERROR_CRC",
+    "differentAdminAccountUac": "not-tested",
+    "nlsConversionAndGdi": {
+      "status": "passed-on-host",
+      "passedScenarios": 24,
+      "negativeOracleScenarios": 1,
+      "evidence": "nls-verification.json",
+      "selectedCoreKind": "source-built",
+      "checks": [
+        "CP_ACP and CP_OEMCP byte-to-Unicode and Unicode-to-byte conversions in application TLS and main code",
+        "Japanese 932, Korean 949, Simplified Chinese 936, Traditional Chinese 950 vectors",
+        "DEFAULT_CHARSET and ANSI_CHARSET become the profile charset; explicit SYMBOL_CHARSET remains unchanged",
+        "UI off/on, child processes, redirected child I/O, suspended TLS and independent flags",
+        "Wrong ACP table injection is detected while GetACP still reports 932"
+      ],
+      "physicalFontCharsetMatchedOnHost": true,
+      "cleanVmLanguageFontsVerified": false,
+      "productionWorkerAndCoreUnchanged": true
+    },
+    "coreInitializationFailure": "Source-core capability bit 2 is required; initialization error exits are decoded as Failed rather than successful target completion, including the redirected bridge."
+  },
+  "coreSourceBuild": {
+    "status": "built-and-tested-on-host",
+    "files": [
+      {
+        "name": "LoaderDll.dll",
+        "sha256": "58d9e817bf0e2d536e5fd12e8527bc19b080266ec61670381c93e7ceda892c0a"
+      },
+      {
+        "name": "LocaleEmulator.dll",
+        "sha256": "94ea417bf97e0e262174afa2f5bd9771f5893f8d7c81b1475e7a8c7b96159eb4"
+      }
+    ],
+    "standardMicrosoftLinker": true,
+    "legacyPrebuiltLibrariesUsed": false,
+    "deterministicRebuild": "Repeated normal builds match the final DLL hashes; an inherited fault-code environment value of 7 is explicitly overridden to 0 and produces byte-identical output.",
+    "abiGuardCases": 4,
+    "abiEvidence": "core-abi/abi-evidence.json",
+    "sourceEvidence": "artifacts/payload-3.1.0-f3c06d9983954b65ba502fd1acacc2b7/x86/core-build-evidence.json",
+    "security": {
+      "aslr": true,
+      "dep": true,
+      "stackProtector": true,
+      "writableExecutablePeSections": 0,
+      "controlFlowGuard": false,
+      "cfgLimitation": "Disabled after fail-fast 0xC0000409 compatibility failure; executable trampoline allocations remain required."
+    },
+    "originalBinaryCorrespondenceVerified": false,
+    "importPolicy": {
+      "normalImports": [
+        "ntdll.dll"
+      ],
+      "passedPolicyCases": 12,
+      "evidence": "import-policy-evidence.json (preserved in validationDirectory)",
+      "actualImportLog": "Core/build/LocaleEmulator-imports.log",
+      "currentSourceTreeHash": "88f5893e0ac1d1e111d96e7c280d80b0d88b24b4f6d053038b0007481920c8e3"
+    },
+    "initializationFailure": {
+      "passedScenarios": 13,
+      "evidence": "core-initialization/initialization-evidence.json",
+      "productionFaultInjectionEnabled": false,
+      "faultBuildsAreSeparate": true,
+      "requiredCapabilityMask": 3,
+      "failures": [
+        "heap initialization",
+        "NLS file setup",
+        "kernel32 UI hook",
+        "GDI hook",
+        "USER32 hook",
+        "NTDLL hook"
+      ],
+      "earlyFailures": "Direct and redirected launches return Failed and nonzero worker exit before application TLS/main",
+      "childInjection": "Parent continues; Win32/native creation returns access denied with null handles, no child TLS/main and no leaked child; explicit x64 child creation remains supported without emulation",
+      "productionFaultExclusionEvidence": "Core/build/production-fault-exclusion-evidence.json"
+    },
+    "hashedInputFiles": 47
+  },
+  "regionIntegration": {
+    "status": "passed-on-host",
+    "passedScenarios": 122,
+    "positiveMatrices": {
+      "static": 32,
+      "dynamic": 36,
+      "dll": 36
+    },
+    "unsupportedPrologueFailureCases": 4,
+    "unicodeSpacePathReloadSuspendedRedirectedMockCases": 2,
+    "matrices": "region-static, region-dynamic, region-dll/matrix-verification.json",
+    "details": [
+      "static imports install before application TLS; deferred loads install before the loaded DLL's TLS",
+      "option off blocks mock work with exit 77; option on produces result 5050",
+      "Japanese, Korean, Simplified Chinese and Traditional Chinese profiles preserve their own ACP/OEMCP/LCID and timezone",
+      "ordinary and redirected I/O, pre-TLS suspend, child processes and UI bit independence",
+      "user32 dynamic loading and game-like DLL TLS callbacks",
+      "FreeLibrary/LoadLibrary lifetime stays valid through process pin",
+      "unsupported prologue produces IPC Failed and nonzero worker exit, without application work",
+      "case and matrix proofs bind current worker/core/probe/payload SHA-256 values"
+    ],
+    "externalGamesTested": false,
+    "userSelectedMockApplications": true,
+    "chineseProfileMockCases": 12,
+    "chineseEvidence": "region-chinese-*/verification.json (12 cases within this full build)",
+    "testFixtureBatches": "All 122 cases use this full build, the same current staged worker/core bytes and GUID-isolated fixture binaries."
+  },
+  "installerTransaction": {
+    "status": "passed-on-host",
+    "passedScenarios": 2,
+    "evidence": "installer-transaction",
+    "controlExitCode": 0,
+    "failureExitCode": 4,
+    "applicationInstallationPerformed": false
+  },
+  "registryTransaction": {
+    "status": "passed-on-host",
+    "passedScenarios": 8,
+    "evidence": "registry-transaction/results.json",
+    "scope": "unique temporary HKCU Software/LocaleEmulator.TestFixture GUID key, removed after test",
+    "sharedProductionImplementation": "Installer/RegistryTransaction.iss",
+    "includes": [
+      "REG_SZ and absent-value rollback",
+      "pre-existing empty key preserved and newly created key removed during rollback",
+      "REG_EXPAND_SZ type and literal-data preservation",
+      "unrelated values and subkeys preserved",
+      "partial-removal rollback",
+      "real failed registry write restores prior values",
+      "unsupported registry type rejected without modification",
+      "temporary fixture key cleanup"
+    ]
+  },
+  "fullDevelopmentPackage": {
+    "status": "built-and-verified",
+    "installer": "artifacts/installer/LocaleEmulator-3.1.0-win-x64-dev-unsigned.exe",
+    "sha256": "4b12f9df77c5673c6c6f45fcc4882f1e70cbc50619e60083efa6011b0e99877d",
+    "sizeBytes": 54269299,
+    "authenticodeStatus": "NotSigned",
+    "payload": "artifacts/payload-3.1.0-f3c06d9983954b65ba502fd1acacc2b7",
+    "verifiedPayloadFiles": 542,
+    "metadata": "artifacts/installer/build-evidence.json",
+    "coreSelection": "x86/core-selection.json",
+    "sourceArchives": "artifacts/installer",
+    "sdkVersion": "10.0.402",
+    "runtimeVersion": "10.0.13",
+    "selfContainedFrameworks": [
+      "Microsoft.NETCore.App 10.0.13",
+      "Microsoft.WindowsDesktop.App 10.0.13"
+    ],
+    "installedOnHost": false
+  },
+  "productionGate": {
+    "status": "passed-on-host",
+    "command": "Scripts/Build.ps1 -SourceBuiltCore -Production",
+    "result": "Rejected before a payload directory was created because the exact original baseline remains unverified.",
+    "evidence": "production-gate.json"
+  },
+  "cleanWindowsVmValidation": false,
+  "productionReleaseValidated": false,
+  "remaining": [
+    "Exact original v2.5.0.0 binary comparison remains unavailable.",
+    "Clean Windows 10 22H2 and Windows 11 VM installation/upgrade/removal matrix requires available VM permissions.",
+    "Cross-account administrator approval and cancellation require controlled OS sessions.",
+    "Production Authenticode signing requires an available signing identity."
+  ],
+  "environmentEvidence": "docs/release-environment.json",
+  "candidateComparison": {
+    "status": "passed-on-host",
+    "evidence": "artifacts/validation-3.1.0-ed54518771434d6ba4a2c74292bc57fb/candidate-validation.json",
+    "managedRegressionScenarios": 30,
+    "nativeNlsGdiCases": 24,
+    "nativeShellSuites": 7,
+    "unsupportedRegionCases": 2,
+    "hashMismatchCases": 2,
+    "legacyUiBehaviorExplicit": true,
+    "coreReleaseTag": "v2.5.0.1",
+    "sourceInstallerPreserved": true
+  },
+  "previousValidationArchive": "artifacts/archive/3.1.0-before-core-failure-propagation-4777f899c19a482e94bb5069b3f6aff4"
+}

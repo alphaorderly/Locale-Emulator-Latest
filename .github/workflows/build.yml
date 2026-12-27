@@ -1,0 +1,65 @@
+name: Build and validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # GitHub schedules use UTC: monthly on day 1 at 09:00 Asia/Seoul.
+    - cron: '0 0 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Rebuild core, test region integration, and package development build
+        shell: pwsh
+        run: ./Scripts/Build.ps1 -SourceBuiltCore
+      - name: Save installer, hashes, and validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LocaleEmulator-development-win-x64
+          path: |
+            artifacts/installer/*
+            Core/manifest.json
+            docs/release-validation.md
+            Core/build/build-evidence.json
+            Core/build/**/*.json
+            Core/build/**/*.log
+            artifacts/validation-*/**
+            artifacts/native-*/**
+          if-no-files-found: error
+
+  production:
+    if: github.event_name == 'workflow_dispatch' && vars.LE_RELEASE_ENABLED == 'true'
+    runs-on: [self-hosted, Windows, X64, signing]
+    environment: release-signing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build signed release after baseline and VM gates
+        shell: pwsh
+        env:
+          LE_SIGN_CERT_SHA1: ${{ secrets.LE_SIGN_CERT_SHA1 }}
+        run: ./Scripts/Build.ps1 -SourceBuiltCore -Production
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: LocaleEmulator-signed-release
+          path: |
+            artifacts/installer/*
+            artifacts/validation-*/**
+            artifacts/native-*/**
+            Core/build/**/*.json
+            Core/build/**/*.log
+          if-no-files-found: error

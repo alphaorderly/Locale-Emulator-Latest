@@ -1,0 +1,37 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\build\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\build\obj\$(MSBuildProjectName)\$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)source\LocaleEmulator;$(ProjectDir)..\..\LERegion;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;UNICODE;_UNICODE;USE_NT_VER=1;LE_NO_LEGACY_LIB_PRAGMAS=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ConformanceMode>false</ConformanceMode>
+      <CallingConvention>FastCall</CallingConvention>
+      <ExceptionHandling>false</ExceptionHandling>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <AdditionalOptions>/utf-8 /Zc:strictStrings- /arch:SSE /fpcvt:BC /Brepro %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(ProjectDir)..\build\imports\kernel32-private.lib;$(ProjectDir)..\build\imports\ntdll-private.lib;libvcruntime.lib;ntdll.lib;kernel32.lib;user32.lib;gdi32.lib;advapi32.lib;shlwapi.lib;dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <TargetMachine>MachineX86</TargetMachine>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>false</EnableCOMDATFolding>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <RandomizedBaseAddress>true</RandomizedBaseAddress>
+      <DataExecutionPrevention>true</DataExecutionPrevention>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <AdditionalOptions>/Brepro /alternatename:_LdrInitializeThunk@8=_LdrInitializeThunk /alternatename:_LdrRegisterDllNotification@16=_LdrRegisterDllNotification /alternatename:_LdrUnregisterDllNotification@4=_LdrUnregisterDllNotification /alternatename:__imp__LdrInitializeThunk@8=__imp__LdrInitializeThunk /alternatename:__imp__LdrRegisterDllNotification@16=__imp__LdrRegisterDllNotification /alternatename:__imp__LdrUnregisterDllNotification@4=__imp__LdrUnregisterDllNotification /alternatename:_LeNativeSwprintf=_swprintf /alternatename:_LeNativeSnprintf=__snprintf /alternatename:_LeNativeSnwprintf=__snwprintf /alternatename:_LeNativeVsnwprintf=__vsnwprintf /alternatename:_LeNativeVsnprintf=__vsnprintf /alternatename:_LeNativeVscwprintf=__vscwprintf /alternatename:_LeNativeVsprintf=_vsprintf %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

@@ -1,138 +1,127 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Diagnostics;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
+using System.Threading.Tasks;
 using System.Windows;
 using LECommonLibrary;
 
-namespace LEGUI
+namespace LEGUI;
+
+public partial class AppConfig
 {
-    /// <summary>
-    ///     Interaction logic for AppConfig.xaml
-    /// </summary>
-    public partial class AppConfig
+    private readonly List<CultureInfo> cultures;
+    private readonly List<TimeZoneInfo> timezones;
+    private readonly string profileGuid;
+    private readonly string profileName;
+    private readonly bool profileMainMenu;
+    private readonly bool readOnly;
+    private string TargetPath => App.StandaloneFilePath[..^".le.config".Length];
+
+    public AppConfig()
     {
-        private readonly List<CultureInfo> _cultureInfos = new List<CultureInfo>();
-        private readonly List<TimeZoneInfo> _timezones = new List<TimeZoneInfo>();
-
-        public AppConfig()
+        InitializeComponent();
+        Title += Path.GetFileName(TargetPath);
+        cultures = CultureInfo.GetCultures(CultureTypes.AllCultures).OrderBy(c => c.DisplayName).ToList();
+        timezones = TimeZoneInfo.GetSystemTimeZones().ToList();
+        cbLocation.ItemsSource = cultures.Select(c => c.DisplayName);
+        cbTimezone.ItemsSource = timezones.Select(t => t.DisplayName);
+        cbLocation.SelectedIndex = cultures.FindIndex(c => c.Name == "ja-JP");
+        cbTimezone.SelectedIndex = timezones.FindIndex(t => t.Id == "Tokyo Standard Time");
+        var loaded = LEConfig.LoadProfiles(App.StandaloneFilePath);
+        readOnly = loaded.Errors.Length != 0;
+        if (readOnly)
         {
-            InitializeComponent();
+            MessageBox.Show(string.Join(Environment.NewLine, loaded.Errors) + "\nThe file is read-only in this editor until its errors are repaired.", "Locale Emulator");
+            bSaveAppSetting.IsEnabled = bShortcut.IsEnabled = bDeleteAppSetting.IsEnabled = false;
+        }
+        var profile = loaded.Profiles.FirstOrDefault();
+        profileGuid = profile.Guid ?? Guid.NewGuid().ToString();
+        profileName = profile.Name ?? Path.GetFileName(TargetPath);
+        profileMainMenu = profile.ShowInMainMenu;
+        if (loaded.Profiles.Length == 0) return;
+        tbAppParameter.Text = profile.Parameter;
+        cbLocation.SelectedIndex = cultures.FindIndex(c => c.Name == profile.Location);
+        cbTimezone.SelectedIndex = timezones.FindIndex(t => t.Id == profile.Timezone);
+        cbStartAsAdmin.IsChecked = profile.RunAsAdmin;
+        cbRedirectRegistry.IsChecked = profile.RedirectRegistry;
+        cbIsAdvancedRedirection.IsChecked = profile.IsAdvancedRedirection;
+        cbStartAsSuspend.IsChecked = profile.RunWithSuspend;
+        cbRegionPatch.IsChecked = profile.RegionPatch;
+    }
 
-            Title += Path.GetFileName(App.StandaloneFilePath).Replace(".le.config", "");
+    private async Task<bool> SaveSetting()
+    {
+        if (readOnly) return false;
+        if (cbLocation.SelectedIndex < 0 || cbTimezone.SelectedIndex < 0)
+        { MessageBox.Show("Select a valid language and timezone.", "Locale Emulator"); return false; }
+        var profile = new LEProfile(profileName, profileGuid, profileMainMenu, tbAppParameter.Text,
+            cultures[cbLocation.SelectedIndex].Name, timezones[cbTimezone.SelectedIndex].Id,
+            cbStartAsAdmin.IsChecked == true, cbRedirectRegistry.IsChecked == true,
+            cbIsAdvancedRedirection.IsChecked == true, cbStartAsSuspend.IsChecked == true,
+            cbRegionPatch.IsChecked == true);
+        try { LEConfig.SaveApplicationConfigFile(App.StandaloneFilePath, profile); return true; }
+        catch (UnauthorizedAccessException)
+        {
+            if (MessageBox.Show("This application profile needs administrator permission to save. Save with administrator permission?\nYou can also use a global profile.",
+                    "Locale Emulator", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return false;
+            try { await ProfileSaveBroker.SaveElevatedAsync(App.StandaloneFilePath, profile); return true; }
+            catch (Win32Exception e) when (e.NativeErrorCode == 1223) { return false; }
+            catch (Exception e) { MessageBox.Show(e.Message, "Locale Emulator"); return false; }
+        }
+        catch (Exception e) when (e is IOException or ArgumentException)
+        { MessageBox.Show(e.Message, "Locale Emulator"); return false; }
+    }
 
-            // Region.
-            _cultureInfos = CultureInfo.GetCultures(CultureTypes.AllCultures).OrderBy(i => i.DisplayName).ToList();
-            cbLocation.ItemsSource = _cultureInfos.Select(c => c.DisplayName);
-            cbLocation.SelectedIndex = _cultureInfos.FindIndex(c => c.Name == "ja-JP");
-
-            //Timezone.
-            _timezones = TimeZoneInfo.GetSystemTimeZones().ToList();
-            cbTimezone.ItemsSource = _timezones.Select(t => t.DisplayName);
-            cbTimezone.SelectedIndex = _timezones.FindIndex(tz => tz.Id == "Tokyo Standard Time");
-
-            // Load exists config.
-            var configs = LEConfig.GetProfiles(App.StandaloneFilePath);
-            if (configs.Length > 0)
+    private void CreateShortcut()
+    {
+        object shell = null;
+        try
+        {
+            shell = new ShellLink(); var link = (IShellLink)shell;
+            link.SetPath(AppPaths.Application("LEProc.exe"));
+            link.SetArguments(WindowsArguments.Join(["-run", TargetPath]));
+            var icon = AssociationReader.GetAssociatedIcon(Path.GetExtension(TargetPath));
+            var iconIndex = 0; var iconPath = TargetPath;
+            if (!string.IsNullOrEmpty(icon))
             {
-                var conf = configs[0];
-
-                if (!string.IsNullOrEmpty(conf.Parameter))
-                {
-                    tbAppParameter.FontStyle = FontStyles.Normal;
-                    tbAppParameter.Text = conf.Parameter;
-                }
-                cbTimezone.SelectedIndex = _timezones.FindIndex(tz => tz.Id == conf.Timezone);
-                cbLocation.SelectedIndex = _cultureInfos.FindIndex(ci => ci.Name == conf.Location);
-
-                cbStartAsAdmin.IsChecked = conf.RunAsAdmin;
-                cbRedirectRegistry.IsChecked = conf.RedirectRegistry;
-                cbIsAdvancedRedirection.IsChecked = conf.IsAdvancedRedirection;
-                cbStartAsSuspend.IsChecked = conf.RunWithSuspend;
+                var comma = icon.LastIndexOf(',');
+                if (comma > 0 && int.TryParse(icon[(comma + 1)..], out iconIndex)) icon = icon[..comma];
+                iconPath = Environment.ExpandEnvironmentVariables(icon.Trim('"').Replace("%1", TargetPath));
             }
+            link.SetIconLocation(iconPath, iconIndex);
+            link.SetDescription($"Run {Path.GetFileName(TargetPath)} with Locale Emulator");
+            link.SetWorkingDirectory(Path.GetDirectoryName(TargetPath));
+            var shortcut = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Path.GetFileNameWithoutExtension(TargetPath) + ".lnk");
+            if (File.Exists(shortcut) && MessageBox.Show($"Replace the desktop shortcut '{Path.GetFileName(shortcut)}'?", "Locale Emulator", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+            ((IPersistFile)link).Save(shortcut, false);
         }
+        finally { if (shell != null) Marshal.FinalReleaseComObject(shell); }
+    }
 
-        private void SaveSetting()
-        {
-            var crt = new LEProfile(Path.GetFileName(App.StandaloneFilePath),
-                                    Guid.NewGuid().ToString(),
-                                    false,
-                                    tbAppParameter.Text,
-                                    _cultureInfos[cbLocation.SelectedIndex].Name,
-                                    _timezones[cbTimezone.SelectedIndex].Id,
-                                    cbStartAsAdmin.IsChecked != null && (bool)cbStartAsAdmin.IsChecked,
-                                    cbRedirectRegistry.IsChecked != null && (bool)cbRedirectRegistry.IsChecked,
-                                    cbIsAdvancedRedirection.IsChecked != null && (bool)cbIsAdvancedRedirection.IsChecked,
-                                    cbStartAsSuspend.IsChecked != null && (bool)cbStartAsSuspend.IsChecked
-                );
+    private void RunAndShutdown()
+    { using var process = SystemHelper.StartApplication(AppPaths.Application("LEProc.exe"), "-run", TargetPath); Application.Current.Shutdown(); }
 
-            LEConfig.SaveApplicationConfigFile(App.StandaloneFilePath, crt);
-        }
-
-        private void CreateShortcut(string path)
-        {
-            try
-            {
-                var link = (IShellLink)new ShellLink();
-
-                link.SetPath(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location),
-                                          "LEProc.exe"));
-                link.SetArguments($"-run \"{path}\"");
-                link.SetIconLocation(AssociationReader.GetAssociatedIcon(Path.GetExtension(path)).Replace("%1", path), 0);
-
-                link.SetDescription($"Run {Path.GetFileName(path)} with Locale Emulator");
-                link.SetWorkingDirectory(Path.GetDirectoryName(path));
-
-                var file = (IPersistFile)link;
-                file.Save(
-                          Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                                       Path.GetFileNameWithoutExtension(path) + ".lnk"),
-                          false);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show(e.Message + "\r\n\r\n" + e.StackTrace);
-            }
-        }
-
-        private void RunAndShutdown()
-        {
-            //Run the application.
-            Process.Start(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "LEProc.exe"),
-                          $"-run \"{App.StandaloneFilePath.Replace(".le.config", "")}\"");
-
-            Application.Current.Shutdown();
-        }
-
-        private void bSaveAppSetting_Click(object sender, RoutedEventArgs e)
-        {
-            SaveSetting();
-
-            RunAndShutdown();
-        }
-
-        private void bShortcut_Click(object sender, RoutedEventArgs e)
-        {
-            SaveSetting();
-
-            CreateShortcut(App.StandaloneFilePath.Replace(".le.config", ""));
-
-            RunAndShutdown();
-        }
-
-        private void bDeleteAppSetting_Click(object sender, RoutedEventArgs e)
-        {
-            if (MessageBoxResult.No == MessageBox.Show(I18n.GetString("ConfirmDel"), "", MessageBoxButton.YesNo))
-                return;
-
-            if (File.Exists(App.StandaloneFilePath))
-                File.Delete(App.StandaloneFilePath);
-
-            Application.Current.Shutdown();
-        }
+    private async void bSaveAppSetting_Click(object sender, RoutedEventArgs e)
+    {
+        bSaveAppSetting.IsEnabled = bShortcut.IsEnabled = bDeleteAppSetting.IsEnabled = false;
+        try { if (await SaveSetting()) RunAndShutdown(); }
+        finally { bSaveAppSetting.IsEnabled = bShortcut.IsEnabled = bDeleteAppSetting.IsEnabled = !readOnly; }
+    }
+    private async void bShortcut_Click(object sender, RoutedEventArgs e)
+    {
+        bSaveAppSetting.IsEnabled = bShortcut.IsEnabled = bDeleteAppSetting.IsEnabled = false;
+        try { if (await SaveSetting()) { CreateShortcut(); RunAndShutdown(); } }
+        finally { bSaveAppSetting.IsEnabled = bShortcut.IsEnabled = bDeleteAppSetting.IsEnabled = !readOnly; }
+    }
+    private void bDeleteAppSetting_Click(object sender, RoutedEventArgs e)
+    {
+        if (readOnly || MessageBox.Show(I18n.GetString("ConfirmDel"), "Locale Emulator", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+        File.Delete(App.StandaloneFilePath);
+        Application.Current.Shutdown();
     }
 }

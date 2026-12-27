@@ -21,4 +21,6 @@
     <system:String x:Key="WithCREATESUSPENDED">CREATE__SUSPENDEDでプロセスを実行</system:String>
     <system:String x:Key="Miscellaneous">その他</system:String>
     <system:String x:Key="ShowInMainMenu">メインメニュでプロファイルを表示</system:String>
+    <system:String x:Key="RegionPatch">リージョンパッチを適用</system:String>
+    <system:String x:Key="RegionPatchDescription">32ビットプログラムの対応する地域制限パターンを修正します。選択した言語とタイムゾーンは維持されます。</system:String>
 </ResourceDictionary>

@@ -20,11 +20,6 @@ namespace LEInstaller
         
         public Form1(int CmdMode=0)
         {
-            // We need to remove all ADS first.
-            // https://github.com/xupefei/Locale-Emulator/issues/22.
-            foreach (var f in Directory.GetFiles(crtDir, "*", SearchOption.AllDirectories))
-                RemoveADS(f);
-
             DisableDPIScale();
 
             InitializeComponent();
@@ -159,16 +154,6 @@ namespace LEInstaller
         public static void DisableDPIScale()
         {
             SetProcessDPIAware();
-        }
-
-        private void RemoveADS(string s)
-        {
-            File.SetAttributes(s, FileAttributes.Normal);
-
-            if (DeleteFile(s + ":Zone.Identifier") == 0)
-            {
-                SetLastError(0);
-            }
         }
 
         private void buttonUninstall_Click(object sender, EventArgs e)
@@ -397,12 +382,6 @@ namespace LEInstaller
             }
             return GetProcAddress(moduleHandle, methodName) != UIntPtr.Zero;
         }
-
-        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-        private static extern int DeleteFile(string name);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        private static extern void SetLastError(int errorCode);
 
         [DllImport("shell32.dll", SetLastError = true)]
         private static extern void SHChangeNotify(uint wEventId, ushort uFlags, IntPtr dwItem1, IntPtr dwItem2);
